@@ -1,0 +1,13 @@
+# Jarvis Infrastructure Template (Example)
+
+## SSH / Remote Access (Example)
+- Server 1: ssh ubuntu@192.168.x.x
+- Server 2 (Ollama / Audio): ssh ollama@192.168.x.x
+
+## Services & Ports (Example)
+- Home Assistant: http://homeassistant.local:8123 (or http://192.168.x.x:8123)
+- Ollama Server: http://192.168.x.x:11434
+- Wyoming Whisper: 192.168.x.x:10300
+- Wyoming Piper: 192.168.x.x:10200
+- LiteLLM Proxy: http://localhost:4101
+- OpenJarvis UI / Desktop: http://127.0.0.1:5173

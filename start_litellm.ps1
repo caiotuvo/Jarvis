@@ -1,0 +1,1 @@
+$env:PYTHONUTF8="1"; $env:PYTHONIOENCODING="utf-8"; Start-Process -FilePath "$env:USERPROFILE\.local\bin\litellm.exe" -ArgumentList "--config D:\IA\litellm_config.yaml --port 4101" -WindowStyle Hidden -RedirectStandardOutput "D:\IA\litellm.log" -RedirectStandardError "D:\IA\litellm_error.log"

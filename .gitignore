@@ -1,0 +1,66 @@
+# Environments & Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+node_modules/
+target/
+
+# Python Cache & Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Logs & Temporary Files
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.bak2
+.cache/
+.DS_Store
+
+# AI Models & Local DBs
+*.gguf
+*.bin
+models/
+db/
+*.sqlite
+*.sqlite3
+
+# Credentials & Secrets (.env, keys, config with secrets)
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*.pem
+*.key
+litellm_config.yaml
+!litellm_config.example.yaml
+.claude/settings.local.json
+
+# Local operational notes & emergency kits (private)
+/IA
+*emergency_kit*
