@@ -1,0 +1,99 @@
+﻿
+model_list:
+  # Principal  Ollama
+  - model_name: qwen-local
+    litellm_params:
+      model: ollama_chat/qwen2.5:3b
+      api_base: http://192.168.15.40:11434
+      timeout: 180
+      stream_timeout: 180
+      num_thread: 4
+      num_retries: 0
+      drop_params: true
+      additional_drop_params:
+        - thinking
+        - reasoning
+        - reasoning_effort
+
+  # Modelo de teste Qwen3.5
+  - model_name: qwen35-test
+    litellm_params:
+      model: ollama_chat/qwen35-agent-test
+      api_base: http://192.168.15.40:11434
+      think: false
+      timeout: 180
+      stream_timeout: 180
+      num_retries: 0
+      drop_params: true
+      additional_drop_params:
+        - thinking
+        - reasoning
+        - reasoning_effort
+
+  # Primeiro fallback  NVIDIA NIM
+  - model_name: nvidia-fallback
+    litellm_params:
+      model: nvidia_nim/nvidia/nemotron-3.5-bolt-e4b
+      api_key: os.environ/NVIDIA_API_KEY
+      timeout: 180
+      stream_timeout: 180
+      num_retries: 0
+      drop_params: true
+
+  # Segundo fallback  OpenRouter
+  - model_name: openrouter-fallback
+    litellm_params:
+      model: openrouter/nvidia/nemotron-3.5-lightning:free
+      api_key: os.environ/OPENROUTER_API_KEY
+      timeout: 180
+      stream_timeout: 180
+      num_retries: 0
+      drop_params: true
+
+  # Terceiro fallback  Groq
+  - model_name: groq-fallback
+    litellm_params:
+      model: groq/llama-3.3-70b-versatile
+      api_key: os.environ/GROQ_API_KEY
+      timeout: 180
+      stream_timeout: 180
+      num_retries: 0
+      drop_params: true
+
+  # Quarto fallback  DeepSeek
+  - model_name: deepseek-fallback
+    litellm_params:
+      model: deepseek/deepseek-chat
+      api_key: os.environ/DEEPSEEK_API_KEY
+      timeout: 180
+      stream_timeout: 180
+      num_retries: 0
+      drop_params: true
+
+  # Principal  Gemini
+  - model_name: gemini
+    litellm_params:
+      model: gemini/gemini-3.5-flash-lite
+      api_key: os.environ/GEMINI_API_KEY
+      timeout: 180
+      stream_timeout: 180
+      num_retries: 0
+ 
+litellm_settings:
+  drop_params: true
+general_settings:
+  safeguards_classifier_model: gemini
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 0
+  timeout: 180
+  stream_timeout: 180
+  max_fallbacks: 4
+  fallbacks:
+    - qwen-local:
+        - gemini
+        - nvidia-fallback
+        - openrouter-fallback
+        - groq-fallback
+        - deepseek-fallback
+
