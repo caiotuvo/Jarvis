@@ -1,0 +1,29 @@
+
+# OpenJarvis configuration
+# Full reference config: jarvis init --full
+
+[engine]
+default = "ollama"
+
+[engine.ollama]
+host = "http://OLLAMA_HOST:11434"
+
+[intelligence]
+default_model = "qwen2.5:7b"
+
+[agent]
+default_agent = "simple"
+
+[tools]
+enabled = ["code_interpreter", "web_search", "file_read", "shell_exec"]
+
+[analytics]
+enabled = false
+choice_recorded = true
+
+[speech]
+backend = "wyoming-whisper"
+language = "pt"
+tts_backend = "wyoming-piper"
+voice_id = "pt_BR-faber-medium"
+voice_speed = 1.0

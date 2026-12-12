@@ -64,3 +64,13 @@ litellm_config.yaml
 # Local operational notes & emergency kits (private)
 /IA
 *emergency_kit*
+
+# OpenBot source and private runtime configuration
+/Jarvis/openbot/
+/Jarvis/temporal-certs/
+/openbot-secrets/
+**/temporal.json
+**/temporal.env
+
+# Configuration backups
+*.bak-*
